@@ -2,471 +2,291 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sifter — Proximity Chat for iOS | Authenticated Location Chat Rooms</title>
-  <meta name="description" content="Join or create a chat room only meant for right here, right now. Sifter is authenticated proximity chat — only people physically present can join. Free on iOS 16+.">
-
-  <!-- Canonical + mobile metadata -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Sifter — Local Geofenced Group Chat for Right Here, Right Now</title>
+  <meta name="description" content="Join or create named, geofenced public group chat rooms tied to real-world locations. Phone-OTP verified or browse as a guest, with AI safety moderation and ephemeral auto-closing rooms.">
   <link rel="canonical" href="https://sifter.cc/">
-  <meta name="theme-color" content="#0a0a0f">
+  <meta name="theme-color" content="#070b14">
   <meta name="apple-itunes-app" content="app-id=6590625208">
 
-  <!-- Open Graph (iMessage, Slack, Facebook, LinkedIn, Discord link previews) -->
+  <!-- Open Graph (1200x630 landscape card) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Sifter">
-  <meta property="og:title" content="Sifter — Proximity Chat for iOS">
-  <meta property="og:description" content="Join or create a chat room only meant for right here, right now. Authenticated. Ephemeral. Tied to where you are. Free on iOS 16+.">
-  <meta property="og:image" content="https://sifter.cc/assets/icons/logo-512.png">
-  <meta property="og:image:width" content="512">
-  <meta property="og:image:height" content="512">
-  <meta property="og:image:alt" content="Sifter app icon">
+  <meta property="og:title" content="Sifter — Chat With People Nearby">
+  <meta property="og:description" content="Named, geofenced group chat rooms for right here, right now. Free on iOS.">
+  <meta property="og:image" content="https://sifter.cc/assets/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://sifter.cc/">
-  <meta property="og:locale" content="en_US">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sifter — Proximity Chat for iOS">
-  <meta name="twitter:description" content="Join or create a chat room only meant for right here, right now. Free on iOS 16+.">
-  <meta name="twitter:image" content="https://sifter.cc/assets/icons/logo-512.png">
+  <meta name="twitter:title" content="Sifter — Chat With People Nearby">
+  <meta name="twitter:description" content="Named, geofenced group chat rooms for right here, right now. Free on iOS.">
+  <meta name="twitter:image" content="https://sifter.cc/assets/og-card.jpg">
 
-  <!-- Favicons -->
   <link rel="icon" type="image/png" href="/assets/icons/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/icons/logo-120.png">
   <link rel="manifest" href="/site.webmanifest">
-
-  <!-- Preconnect to CDN origins to reduce handshake latency -->
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link rel="preconnect" href="https://unpkg.com" crossorigin>
-
-  <!-- Stylesheets -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha384-blOohCVdhjmtROpu8+CfTnUWham9nkX7P7OZQMst+RUnhtoY/9qemFAkIKOYxDI3" crossorigin="anonymous">
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous">
   <link rel="stylesheet" href="/style.css">
 
-  <!-- Structured data: Organization, WebSite, MobileApplication, FAQPage -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://sifter.cc/#organization",
-        "name": "Sifter",
-        "url": "https://sifter.cc/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://sifter.cc/assets/icons/logo-512.png",
-          "width": 512,
-          "height": 512
-        },
-        "sameAs": [
-          "https://apps.apple.com/us/app/sifter/id6590625208"
-        ],
-        "parentOrganization": {
-          "@type": "Organization",
-          "name": "702 AI Services",
-          "url": "https://www.702aiservices.com/"
-        }
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://sifter.cc/#website",
-        "url": "https://sifter.cc/",
-        "name": "Sifter",
-        "description": "Authenticated proximity chat for iOS. Join or create chat rooms only people physically present can enter.",
-        "publisher": {"@id": "https://sifter.cc/#organization"},
-        "inLanguage": "en-US"
-      },
-      {
-        "@type": "MobileApplication",
-        "@id": "https://sifter.cc/#app",
-        "name": "Sifter",
-        "description": "Sifter is authenticated proximity chat for iOS. Users join or create chat rooms tied to a specific physical place — only people inside the venue's geofence can see or join. Authenticated via Apple Sign-In or phone. Ephemeral by design: when you leave, you leave the chat. Free, iOS 16 or later.",
-        "applicationCategory": "SocialNetworkingApplication",
-        "operatingSystem": "iOS 16",
-        "downloadUrl": "https://apps.apple.com/us/app/sifter/id6590625208",
-        "installUrl": "https://apps.apple.com/us/app/sifter/id6590625208",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "publisher": {"@id": "https://sifter.cc/#organization"},
-        "image": "https://sifter.cc/assets/icons/logo-512.png"
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://sifter.cc/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is Sifter?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sifter is a chat-room app for iOS where every chat is tied to a specific physical place. When you walk into a bar, a festival, or a hotel lobby, you can open Sifter and join the conversation already happening there — or start one for the people around you. The chat exists for where you are, when you are there."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Who is Sifter for?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sifter is for anyone in a place where they'd want to talk to the people physically around them but can't — Vegas tourists in a hotel lobby, festival-goers between sets, conference attendees in a hallway, college students on campus. Free on iOS 16 or later."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How is Sifter different from Yik Yak?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yik Yak was anonymous with a wide radius — that combination made it unsafe. Sifter authenticates every user (Apple Sign-In or phone) and lets the user pick the radius for their chat room (one venue, one corner, one floor). Authenticated users plus user-defined geofence makes open conversation safe."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How is Sifter different from a dating app?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Dating apps assume romantic intent up front. Sifter doesn't. The chat room exists for whoever's physically present, conversation is open-ended, and the app handles no follow-up after you leave the venue. People sometimes meet on Sifter the way they sometimes meet at a bar — incidentally, not by design."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How does Sifter handle privacy?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Location is the privacy filter. Only people physically inside a venue's geofence can see or join its chat room. When you leave, you leave the chat. Sifter knows who you are (authentication is required), but conversations are tied to physical co-presence — not stored, not searchable, not forwarded outside the room."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What does Sifter cost?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sifter is free on the iOS App Store. No in-app purchases, no ads inside chat rooms, no premium tier at launch. The app requires iOS 16 or later. Android is in development — check back soon."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where can I download Sifter?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sifter is on the iOS App Store at sifter.cc/download. The download link redirects to the official App Store listing. iOS 16 or later required."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "MobileApplication",
+    "name": "Sifter",
+    "operatingSystem": "iOS",
+    "applicationCategory": "SocialNetworkingApplication",
+    "url": "https://sifter.cc/",
+    "downloadUrl": "https://apps.apple.com/us/app/sifter/id6590625208",
+    "description": "Location-based public group chat app where users create and join named geofenced rooms tied to real-world places, with phone-OTP authentication, guest browsing, AI content moderation, and ephemeral room lifecycles.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
   }
   </script>
 </head>
 <body>
-
-  <!-- Background Particles -->
-  <div class="particles" id="particles-js"></div>
-
-  <!-- Navigation -->
-  <header>
-    <div class="nav-container">
-      <a href="/" class="logo-area">
-        <img src="/assets/icons/logo-40.png" alt="Sifter logo">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img src="/assets/icons/logo-40.png" alt="Sifter app icon" width="34" height="34">
         <span>Sifter</span>
       </a>
 
       <ul class="nav-links">
         <li><a href="#features">Features</a></li>
-        <li><a href="#how-it-works">How it Works</a></li>
-        <li><a href="#use-cases">Use Cases</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#safety">Safety</a></li>
         <li><a href="#faq">FAQ</a></li>
-        <li><a href="/report/">Report Bug</a></li>
-        <li><a href="/download" class="btn-glow">Download</a></li>
       </ul>
+
+      <div class="nav-actions">
+        <a href="/download/" class="btn-primary btn-sm">Download iOS</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
     </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile Navigation">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#safety">Safety &amp; Moderation</a>
+      <a href="#faq">FAQ</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/report/">Support &amp; Bug Reports</a>
+    </nav>
   </header>
 
   <main>
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-grid">
-
-        <!-- Left: Text -->
-        <div class="hero-content" data-aos="fade-up">
-          <h1>Join or create a chat room <br><span class="text-gradient">only meant for right here, right now!</span></h1>
-          <p>Walk into a bar, a festival, a hotel lobby — open Sifter and join the chat already happening there, or start one for the people around you. Authenticated. Ephemeral. Tied to where you actually are.</p>
-
-          <div class="hero-cta-group">
-            <a href="/download" class="btn-glow">
-              <i class="fab fa-apple"></i> Download on the App Store
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">iOS • Geofenced Public Group Chat</span>
+          <h1>Join or create a chat room for <span class="text-gradient">right here, right now.</span></h1>
+          <p class="hero-sub">
+            Sifter connects you with real people in the same physical place — coffee shops, concerts, campuses, conferences, and neighborhoods. Pick a named room on the map, preview it, and join in seconds.
+          </p>
+          <div class="hero-ctas">
+            <a href="/download/" class="btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3"/></svg>
+              Download on the App Store
             </a>
-            <p style="margin-top: 15px; font-size: 0.9rem; color: var(--text-muted);">Free on the App Store • iOS 16+</p>
+            <a href="#how-it-works" class="btn-secondary">See How It Works</a>
+          </div>
+          <div class="hero-meta">
+            <span>Free with ads · No IAP</span>
+            <span>Phone OTP or Guest browse</span>
+            <span>No passwords to remember</span>
           </div>
         </div>
 
-        <!-- Right: Faux Phone Visual -->
-        <div class="hero-visual" data-aos="fade-left" data-aos-delay="200">
-          <div class="geofence-rings">
-            <div class="ring"></div>
-            <div class="ring"></div>
-            <div class="ring"></div>
-          </div>
-
-          <div class="phone-mockup">
-            <div class="phone-screen">
-              <div class="mock-header">
-                <span class="mock-header-title">Nearby: "Coffee Shop"</span>
-                <div><span class="mock-dot"></span> 12 Online</div>
-              </div>
-              <div class="mock-messages">
-                <div class="msg msg-in">Is that the new matcha blend?</div>
-                <div class="msg msg-out">Yeah! It's actually really good.</div>
-                <div class="msg msg-in">Nice, I might grab one. Seat open near the window?</div>
-                <div class="msg msg-out">Two spots left! Hurry over. 🏃‍♂️</div>
-                <div class="msg msg-in" style="opacity: 0.5;"><i>User entered the zone</i></div>
-              </div>
+        <div class="glass-card hero-showcase">
+          <img class="banner" src="/assets/og-card.jpg" alt="Sifter iOS Liquid Glass local chat discovery preview" width="1200" height="630">
+          <div class="room-pill-row">
+            <div class="room-pill">
+              <strong>Custom Geofence</strong>
+              <span>Visible only inside your chosen radius</span>
+            </div>
+            <div class="room-pill">
+              <strong>Auto-Closing Rooms</strong>
+              <span>10m creator leave · 60m quiet timer</span>
             </div>
           </div>
         </div>
-
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Social Proof Ticker -->
-  <div class="social-proof">
-    <div class="container">
-      <div class="ticker-wrap">
-        <div class="ticker-item">Redefining connection in: </div>
-        <div class="ticker-item">San Francisco</div>
-        <div class="ticker-item">•</div>
-        <div class="ticker-item">TechCrunch Disrupt</div>
-        <div class="ticker-item">•</div>
-        <div class="ticker-item">NYU Campus</div>
-        <div class="ticker-item">•</div>
-        <div class="ticker-item">Austin</div>
-        <div class="ticker-item">•</div>
-        <div class="ticker-item">Coffee Shops Everywhere</div>
-        <div class="ticker-item">•</div>
-        <div class="ticker-item">San Francisco</div>
-        <div class="ticker-item">•</div>
-        <div class="ticker-item">TechCrunch Disrupt</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Features / The Why -->
-  <section id="features" class="section-features">
-    <div class="container">
-      <div class="section-header" data-aos="fade-up">
-        <h2>Digital connection.<br><span class="text-gradient">Physical reality.</span></h2>
-        <p>Sifter is a hyperlocal, geofenced chat app. Most apps pull you away from the world — Sifter pulls you deeper into it.</p>
-      </div>
-
-      <div class="features-grid">
-        <!-- Card 1 -->
-        <div class="glass-card" data-tilt data-aos="fade-up" data-aos-delay="100">
-          <div class="feature-icon"><i class="fas fa-map-marker-alt"></i></div>
-          <h3>If you aren't here, you aren't in.</h3>
-          <p>Chat rooms are tied to physical coordinates. Walk in to join. Walk out to leave. No remote lurkers allowed.</p>
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built for real places, not endless feeds</h2>
+          <p>No follower counts, no algorithms, no group-text chaos — just live conversation tied to where you actually are.</p>
         </div>
 
-        <!-- Card 2 -->
-        <div class="glass-card" data-tilt data-aos="fade-up" data-aos-delay="200">
-          <div class="feature-icon"><i class="fas fa-ghost"></i></div>
-          <h3>Zero Footprint.</h3>
-          <p>No chat logs. No history tracking. Conversations exist only in the moment, just like real life.</p>
-        </div>
+        <div class="grid-3">
+          <article class="glass-card feature-card reveal">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <h3>True Geofenced Discovery</h3>
+            <p>Only people physically inside a room's geographic boundary can discover and join it. Your exact GPS coordinates are never shown to other users.</p>
+          </article>
 
-        <!-- Card 3 -->
-        <div class="glass-card" data-tilt data-aos="fade-up" data-aos-delay="300">
-          <div class="feature-icon"><i class="fas fa-bolt"></i></div>
-          <h3>No Friction.</h3>
-          <p>Forget QR codes, invites, or friend requests. Just open the app and talk to the room immediately.</p>
+          <article class="glass-card feature-card reveal">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3>Ephemeral Room Lifecycles</h3>
+            <p>Rooms automatically close 10 minutes after the creator leaves the geofence (with a 2-minute warning) or after 60 minutes without new messages.</p>
+          </article>
+
+          <article class="glass-card feature-card reveal">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>AI-Screened &amp; Moderated</h3>
+            <p>Messages are screened by automated pre-post moderation before delivery, backed by in-app Report, Block, room moderator controls, and a 24-hour review SLA.</p>
+          </article>
+
+          <article class="glass-card feature-card reveal">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <h3>Passwordless Phone OTP + Guest Mode</h3>
+            <p>Sign in with a fast SMS verification code — no forgotten passwords — or explore open rooms in Guest mode before creating an account.</p>
+          </article>
+
+          <article class="glass-card feature-card reveal">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3>Named Rooms, Preview First</h3>
+            <p>Every room has a name, topic, radius, and optional password or 18+ age-restriction toggle. Preview room details before you ever tap Join.</p>
+          </article>
+
+          <article class="glass-card feature-card reveal">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            </div>
+            <h3>Reactions &amp; Keyboard GIFs</h3>
+            <p>React to messages with emoji or keyboard GIF reactions without cluttering local chats with heavy photo or video uploads.</p>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- How It Works -->
-  <section id="how-it-works" class="how-it-works">
-    <div class="container">
-
-      <!-- Step 1 -->
-      <div class="step-row" data-aos="fade-right">
-        <div class="step-content">
-          <h3>1. Enter a Zone</h3>
-          <p>Sifter detects public spaces and events around you. No setup required — just walk into the geofence.</p>
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <h2>How Sifter works in 3 steps</h2>
+          <p>Go from walking into a venue to chatting with people nearby in under 15 seconds.</p>
         </div>
-        <div class="step-visual">
-          <div class="glass-card" style="height: 200px; display: flex; align-items: center; justify-content: center;">
-            <i class="fas fa-walking" style="font-size: 4rem; color: var(--neon-cyan);"></i>
+
+        <div class="grid-3">
+          <div class="glass-card feature-card reveal">
+            <span class="step-num">1</span>
+            <h3>Allow Location &amp; Scan Nearby</h3>
+            <p>Open Sifter to see active public chat rooms whose geofence covers your current location — no searching zip codes or hashtags.</p>
+          </div>
+          <div class="glass-card feature-card reveal">
+            <span class="step-num">2</span>
+            <h3>Preview or Start Your Own Room</h3>
+            <p>Tap any room to preview its topic and rules before joining, or drop a new room pinned to your spot with a custom radius.</p>
+          </div>
+          <div class="glass-card feature-card reveal">
+            <span class="step-num">3</span>
+            <h3>Chat Live, Then Let It Fade</h3>
+            <p>Exchange real-time messages and reactions while you're there. When the crowd moves on or the room goes quiet, it closes cleanly on its own.</p>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Step 2 -->
-      <div class="step-row reverse" data-aos="fade-left">
-        <div class="step-content">
-          <h3>2. Join the Conversation</h3>
-          <p>See who's there. Ask questions, share updates, or just banter. Everyone in the chat is physically present.</p>
-        </div>
-        <div class="step-visual">
-          <div class="glass-card" style="height: 200px; display: flex; align-items: center; justify-content: center;">
-            <i class="fas fa-comments" style="font-size: 4rem; color: var(--hot-pink);"></i>
+    <section class="section" id="safety">
+      <div class="container">
+        <div class="glass-card cta-banner">
+          <h2>Zero tolerance for abuse. Full control in your hands.</h2>
+          <p>
+            Sifter is named, location-based public group chat — never random 1-on-1 stranger pairing. Every message is screened before posting, you can report content or block any user in two taps, and our moderation team acts on reports within 24 hours.
+          </p>
+          <div class="hero-ctas" style="justify-content: center; margin-bottom: 0;">
+            <a href="/download/" class="btn-primary">Get Sifter for iOS</a>
+            <a href="/privacy/" class="btn-secondary">Read Privacy Policy</a>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Step 3 -->
-      <div class="step-row" data-aos="fade-right">
-        <div class="step-content">
-          <h3>3. Leave Without a Trace</h3>
-          <p>Walk away, and the chat disappears. No notifications following you home. Your privacy is guaranteed.</p>
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Frequently Asked Questions</h2>
+          <p>Straight answers on how Sifter handles location, privacy, moderation, and pricing.</p>
         </div>
-        <div class="step-visual">
-          <div class="glass-card" style="height: 200px; display: flex; align-items: center; justify-content: center;">
-            <i class="fas fa-user-shield" style="font-size: 4rem; color: white;"></i>
-          </div>
-        </div>
-      </div>
 
-    </div>
-  </section>
-
-  <!-- Use Cases -->
-  <section id="use-cases" class="section-features">
-    <div class="container">
-      <div class="section-header" data-aos="fade-up">
-        <h2>Built for the <span class="text-gradient">Real World</span></h2>
-        <p>From morning coffee runs to massive conferences, Sifter unlocks the hidden layer of conversation around you.</p>
-      </div>
-
-      <div class="use-cases-grid">
-        <div class="glass-card case-card" data-aos="fade-up">
-          <h3><i class="fas fa-briefcase" style="color: var(--neon-cyan); margin-right: 10px;"></i> Conferences</h3>
-          <p>Network instantly without awkward introductions. Find who's at the keynote right now.</p>
-        </div>
-        <div class="glass-card case-card" data-aos="fade-up" data-aos-delay="100">
-          <h3><i class="fas fa-university" style="color: var(--hot-pink); margin-right: 10px;"></i> Campuses</h3>
-          <p>Find study groups in the library or see where the party is happening on the quad.</p>
-        </div>
-        <div class="glass-card case-card" data-aos="fade-up" data-aos-delay="200">
-          <h3><i class="fas fa-home" style="color: var(--secondary); margin-right: 10px;"></i> Neighborhoods</h3>
-          <p>Borrow a drill, report a lost pet, or organize a block party with actual neighbors.</p>
-        </div>
-        <div class="glass-card case-card" data-aos="fade-up" data-aos-delay="300">
-          <h3><i class="fas fa-music" style="color: #fff; margin-right: 10px;"></i> Events</h3>
-          <p>Live react to the concert with the crowd. Coordinate meetups in the mosh pit.</p>
+        <div class="faq-list">
+          <details class="glass-card faq-item" open>
+            <summary>What does Sifter cost?</summary>
+            <p>Sifter is free to download and use on iOS, supported by in-app ads (with no paid subscriptions or in-app purchases).</p>
+          </details>
+          <details class="glass-card faq-item">
+            <summary>How do I sign in? Do I need a password?</summary>
+            <p>No passwords. Sign in with a quick SMS one-time verification code using your phone number, or browse eligible open rooms in Guest mode.</p>
+          </details>
+          <details class="glass-card faq-item">
+            <summary>Can other users see my exact location?</summary>
+            <p>No. Your precise GPS location is used strictly to check which room geofences you are inside — it is never displayed to other users.</p>
+          </details>
+          <details class="glass-card faq-item">
+            <summary>How long do chat rooms stay open?</summary>
+            <p>Rooms automatically close 10 minutes after the creator leaves the room's geofence (with a 2-minute warning push) or after 60 minutes without new messages (with warnings at 55 and 59 minutes). Messages are removed when the room closes; safety and moderation audit logs are retained as described in our Privacy Policy.</p>
+          </details>
+          <details class="glass-card faq-item">
+            <summary>How do I delete my account and data?</summary>
+            <p>You can delete your account immediately inside the iOS app under <strong>Settings → Delete Account</strong>, or follow the instructions on our <a href="/data-deletion/">Account &amp; Data Deletion</a> page.</p>
+          </details>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq" class="section-features">
-    <div class="container">
-      <div class="section-header" data-aos="fade-up">
-        <h2>Frequently Asked <span class="text-gradient">Questions</span></h2>
-        <p>The short version of what Sifter is, how it works, and what makes it different.</p>
-      </div>
-
-      <div style="max-width: 800px; margin: 0 auto;">
-        <div class="glass-card" style="margin-bottom: 20px;" data-aos="fade-up">
-          <h3 style="margin-bottom: 10px;">What is Sifter?</h3>
-          <p>Sifter is a chat-room app for iOS where every chat is tied to a specific physical place. When you walk into a bar, a festival, or a hotel lobby, you can open Sifter and join the conversation already happening there — or start one for the people around you. The chat exists for where you are, when you are there.</p>
-        </div>
-
-        <div class="glass-card" style="margin-bottom: 20px;" data-aos="fade-up" data-aos-delay="50">
-          <h3 style="margin-bottom: 10px;">Who is Sifter for?</h3>
-          <p>Sifter is for anyone in a place where they'd want to talk to the people physically around them but can't — Vegas tourists in a hotel lobby, festival-goers between sets, conference attendees in a hallway, college students on campus. Free on iOS 16 or later.</p>
-        </div>
-
-        <div class="glass-card" style="margin-bottom: 20px;" data-aos="fade-up" data-aos-delay="100">
-          <h3 style="margin-bottom: 10px;">How is Sifter different from Yik Yak?</h3>
-          <p>Yik Yak was anonymous with a wide radius — that combination made it unsafe. Sifter authenticates every user (Apple Sign-In or phone) and lets the user pick the radius for their chat room (one venue, one corner, one floor). Authenticated users plus user-defined geofence makes open conversation safe.</p>
-        </div>
-
-        <div class="glass-card" style="margin-bottom: 20px;" data-aos="fade-up" data-aos-delay="150">
-          <h3 style="margin-bottom: 10px;">How is Sifter different from a dating app?</h3>
-          <p>Dating apps assume romantic intent up front. Sifter doesn't. The chat room exists for whoever's physically present, conversation is open-ended, and the app handles no follow-up after you leave the venue. People sometimes meet on Sifter the way they sometimes meet at a bar — incidentally, not by design.</p>
-        </div>
-
-        <div class="glass-card" style="margin-bottom: 20px;" data-aos="fade-up" data-aos-delay="200">
-          <h3 style="margin-bottom: 10px;">How does Sifter handle privacy?</h3>
-          <p>Location is the privacy filter. Only people physically inside a venue's geofence can see or join its chat room. When you leave, you leave the chat. Sifter knows who you are (authentication is required), but conversations are tied to physical co-presence — not stored, not searchable, not forwarded outside the room.</p>
-        </div>
-
-        <div class="glass-card" style="margin-bottom: 20px;" data-aos="fade-up" data-aos-delay="250">
-          <h3 style="margin-bottom: 10px;">What does Sifter cost?</h3>
-          <p>Sifter is free on the iOS App Store. No in-app purchases, no ads inside chat rooms, no premium tier at launch. The app requires iOS 16 or later. Android is in development — check back soon.</p>
-        </div>
-
-        <div class="glass-card" style="margin-bottom: 20px;" data-aos="fade-up" data-aos-delay="300">
-          <h3 style="margin-bottom: 10px;">Where can I download Sifter?</h3>
-          <p>Sifter is on the iOS App Store at sifter.cc/download. The download link redirects to the official App Store listing. iOS 16 or later required.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Final CTA -->
-  <section class="final-cta" data-aos="zoom-in">
-    <div class="container">
-      <h2>Ready to Sift?</h2>
-      <a href="/download" class="btn-glow" style="transform: scale(1.2);">
-        <i class="fab fa-apple"></i> Download on the App Store
-      </a>
-    </div>
-  </section>
+    </section>
   </main>
 
-  <footer>
-    <div class="container" style="text-align: center; color: var(--text-muted); padding-bottom: 40px;">
-      <p style="margin-bottom: 10px;">
-        <a href="/privacy/" style="color: var(--text-muted); text-decoration: none; margin: 0 10px;">Privacy Policy</a>
-        •
-        <a href="/terms/" style="color: var(--text-muted); text-decoration: none; margin: 0 10px;">Terms of Service</a>
-        •
-        <a href="/report/" style="color: var(--text-muted); text-decoration: none; margin: 0 10px;">Report an Issue</a>
-      </p>
-      <p>&copy; 2026 Sifter. All rights reserved. Made by <a href="https://www.702aiservices.com/" style="color: var(--text-muted); text-decoration: none;">702 AI Services</a>.</p>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Sifter, Inc. All rights reserved. Built by <a href="https://www.702aiservices.com/" rel="noopener">702 AI Services</a>.</p>
+      <div class="footer-links">
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms of Service</a>
+        <a href="/data-deletion/">Data Deletion</a>
+        <a href="/report/">Support &amp; Bugs</a>
+        <a href="/download/">Download</a>
+      </div>
     </div>
   </footer>
 
-  <!-- Scripts -->
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" integrity="sha384-wziAfh6b/qT+3LrqebF9WeK4+J5sehS6FA10J1t3a866kJ/fvU5UwofWnQyzLtwu" crossorigin="anonymous"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js" integrity="sha384-RDf1MZpPp6QZWSB8aFTdKYYYGFXVcFI199uC2VoNvMN+k2Wc/agjjmGBMHq2ZkNr" crossorigin="anonymous"></script>
-
   <script>
-    // Initialize Animate On Scroll
-    AOS.init({
-      duration: 800,
-      once: true,
-      offset: 100
-    });
-
-    // Header Scroll Effect
-    window.addEventListener('scroll', () => {
-      const header = document.querySelector('header');
-      if (window.scrollY > 50) {
-        header.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
-      }
-    });
-
-    // Simple Particle Generator
-    const particleContainer = document.getElementById('particles-js');
-    for (let i = 0; i < 50; i++) {
-      const p = document.createElement('div');
-      p.classList.add('particle');
-      p.style.left = Math.random() * 100 + 'vw';
-      p.style.width = Math.random() * 4 + 'px';
-      p.style.height = p.style.width;
-      p.style.animationDuration = Math.random() * 10 + 10 + 's';
-      p.style.animationDelay = Math.random() * 5 + 's';
-      particleContainer.appendChild(p);
+    const toggle = document.getElementById('menuToggle');
+    const menu = document.getElementById('mobileMenu');
+    if (toggle && menu) {
+      toggle.addEventListener('click', () => {
+        const open = menu.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+      menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }));
+    }
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
     }
   </script>
 </body>
