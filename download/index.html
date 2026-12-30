@@ -3,96 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Download Sifter</title>
-  <meta name="description" content="Download Sifter — the chat room for right here, right now. Free on the App Store.">
-
-  <!-- This page is a pure redirect to the App Store — do not index it. OG tags still apply
-       so that iMessage/Slack/Twitter link previews render a branded card when sifter.cc/download
-       is shared. -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Download Sifter for iOS</title>
+  <meta name="description" content="Download Sifter — geofenced local group chat for right here, right now. Free on the App Store.">
   <meta name="robots" content="noindex, follow">
-  <meta http-equiv="refresh" content="0; url=https://apps.apple.com/us/app/sifter/id6590625208">
-
-  <!-- Open Graph — for iMessage, Slack, Twitter, Facebook link previews -->
+  <meta name="theme-color" content="#070b14">
+  <meta name="apple-itunes-app" content="app-id=6590625208">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Sifter">
-  <meta property="og:title" content="Download Sifter">
-  <meta property="og:description" content="The chat room for right here, right now. Free on the App Store.">
-  <meta property="og:image" content="https://sifter.cc/assets/icons/logo-512.png">
-  <meta property="og:image:width" content="512">
-  <meta property="og:image:height" content="512">
-  <meta property="og:url" content="https://sifter.cc/download">
-
-  <!-- Twitter Card -->
+  <meta property="og:title" content="Download Sifter for iOS">
+  <meta property="og:description" content="Named, geofenced public group chat rooms for right here, right now.">
+  <meta property="og:image" content="https://sifter.cc/assets/og-card.jpg">
+  <meta property="og:url" content="https://sifter.cc/download/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Download Sifter">
-  <meta name="twitter:description" content="The chat room for right here, right now. Free on the App Store.">
-  <meta name="twitter:image" content="https://sifter.cc/assets/icons/logo-512.png">
-
-  <!-- Apple Smart App Banner — iOS Safari will surface the App Store listing directly -->
-  <meta name="apple-itunes-app" content="app-id=6590625208">
-
+  <meta name="twitter:image" content="https://sifter.cc/assets/og-card.jpg">
   <link rel="icon" type="image/png" href="/assets/icons/favicon-32.png" sizes="32x32">
-
+  <link rel="apple-touch-icon" href="/assets/icons/logo-120.png">
+  <link rel="stylesheet" href="/style.css">
   <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      background: #0a0a0f;
-      color: #fff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-    .wrap {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
-      box-sizing: border-box;
-    }
-    .wrap img {
-      width: 128px;
-      height: 128px;
-      border-radius: 28px;
-      box-shadow: 0 12px 40px rgba(0, 255, 255, 0.25);
-      margin-bottom: 28px;
-    }
-    .wrap h1 {
-      font-size: 1.6rem;
-      font-weight: 600;
-      margin: 0 0 12px;
-    }
-    .wrap p {
-      color: #a0a0b0;
-      margin: 0 0 24px;
-      font-size: 1rem;
-    }
-    .wrap a.cta {
-      display: inline-block;
-      padding: 14px 28px;
-      background: linear-gradient(135deg, #00e5ff, #ff2dce);
-      color: #fff;
-      text-decoration: none;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 1rem;
-    }
+    .dl-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .dl-card { max-width: 440px; width: 100%; padding: 36px 28px; text-align: center; }
+    .dl-icon { width: 88px; height: 88px; border-radius: 22px; box-shadow: 0 12px 32px rgba(10,132,255,0.35); margin-bottom: 20px; }
+    .qr-box { background: #fff; border-radius: 16px; padding: 12px; width: 196px; height: 196px; margin: 22px auto; display: flex; align-items: center; justify-content: center; }
+    .qr-box img { width: 100%; height: 100%; display: block; border-radius: 6px; }
   </style>
+  <script>
+    if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+      window.location.replace("https://apps.apple.com/us/app/sifter/id6590625208");
+    }
+  </script>
 </head>
 <body>
-  <div class="wrap">
-    <img src="/assets/icons/logo-512.png" alt="Sifter">
-    <h1>Taking you to the App Store…</h1>
-    <p>If nothing happens in a second, tap below.</p>
-    <a class="cta" href="https://apps.apple.com/us/app/sifter/id6590625208">Open App Store</a>
-    <p style="margin-top: 24px; font-size: 0.85rem;"><a href="/" style="color: #8080a0; text-decoration: none;">← Back to sifter.cc</a></p>
-  </div>
-
-  <!-- Fastest redirect path: runs before the body is fully parsed on modern browsers -->
-  <script>
-    window.location.replace("https://apps.apple.com/us/app/sifter/id6590625208");
-  </script>
+  <main class="dl-wrap">
+    <div class="glass-card dl-card">
+      <img class="dl-icon" src="/assets/icons/logo-120.png" alt="Sifter iOS app icon" width="88" height="88">
+      <h1 style="font-size: 1.7rem; margin-bottom: 8px;">Get Sifter for iPhone</h1>
+      <p style="color: var(--text-muted); font-size: 0.95rem;">Scan with your iPhone camera or open the App Store directly.</p>
+      <div class="qr-box">
+        <img src="/assets/appstore-qr.png" alt="QR code to download Sifter on the App Store" width="180" height="180">
+      </div>
+      <a class="btn-primary" href="https://apps.apple.com/us/app/sifter/id6590625208" style="width: 100%;">Open on the App Store</a>
+      <p style="margin-top: 18px; font-size: 0.88rem;"><a href="/" style="color: var(--text-muted);">← Back to sifter.cc</a></p>
+    </div>
+  </main>
 </body>
 </html>
