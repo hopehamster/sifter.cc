@@ -12,8 +12,11 @@
 - **Safety & Moderation:** Zero tolerance for objectionable content or abusive users. Pre-post automated AI moderation, in-app Report & Block, room moderator controls, and a 24-hour moderation review SLA.
 - **Privacy & Deletion:** App Tracking Transparency (ATT) respected; sifter.cc sets zero tracking cookies. Users can delete their account immediately in Settings -> Delete Account.
 
+- **Small Business & Retail Uses:** Free store-wide floor assistance (1 worker covers every aisle), invisible car-side waiting rooms for home-based pros and tight-footprint shops (no sidewalk congestion or $150/mo SMS waitlist fees), and zero-hardware order/bay pings for food trucks, pop-ups, and auto shops.
+
 ## Canonical URLs
 - Homepage: https://sifter.cc/
+- Free Printable Business QR Sign: https://sifter.cc/business-sign/
 - Download (iOS + Desktop QR): https://sifter.cc/download/
 - Privacy Policy: https://sifter.cc/privacy/
 - Terms of Service: https://sifter.cc/terms/
